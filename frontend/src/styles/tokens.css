@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Tokens de diseño — paleta inspirada en Hollow Knight: Silksong
+   ========================================================================== */
+:root {
+    color-scheme: dark;
+
+    /* Superficies (carbón cálido) */
+    --bg: #0c0a0b;
+    --bg-raised: #141113;
+    --surface: #1a1618;
+    --surface-2: #221d20;
+    --surface-3: #2c2529;
+    --border: rgba(241, 232, 222, 0.09);
+    --border-strong: rgba(241, 232, 222, 0.18);
+
+    /* Texto (blanco hueso) */
+    --text: #f3ede4;
+    --text-muted: #a99f97;
+    --text-faint: #786e68;
+
+    /* Acentos */
+    --crimson: #e0393e;
+    --crimson-strong: #c4252b;
+    --crimson-soft: rgba(224, 57, 62, 0.14);
+    --gold: #e0a84a;
+    --gold-soft: rgba(224, 168, 74, 0.14);
+    --bone: #e9e1d4;
+    --success: #4fbf86;
+    --danger: #ef5350;
+
+    /* Tipografía */
+    --font-display: "Cinzel", "Times New Roman", serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+
+    /* Radios, sombras, movimiento */
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 18px;
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.75);
+    --ring: 0 0 0 3px rgba(224, 57, 62, 0.35);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    --sidebar-w: 264px;
+}

@@ -1,0 +1,261 @@
+.shell {
+    min-height: 100vh;
+}
+
+/* ---------- Barra lateral ---------- */
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    width: var(--sidebar-w);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.4rem 1rem;
+    background: rgba(18, 15, 17, 0.92);
+    backdrop-filter: blur(12px);
+    border-right: 1px solid var(--border);
+}
+.sidebar__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.4rem;
+}
+.sidebar__close {
+    display: none;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+}
+.brand small {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--crimson);
+}
+.brand__mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(140deg, var(--crimson), #7d1418);
+    color: #fff;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 24px -8px rgba(224, 57, 62, 0.8);
+}
+.brand--sm {
+    font-size: 1.05rem;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+.nav__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: color 0.15s, background 0.15s;
+}
+.nav__item:hover {
+    color: var(--text);
+    background: rgba(241, 232, 222, 0.04);
+}
+.nav__item--active {
+    color: var(--text);
+    background: var(--crimson-soft);
+}
+.nav__item--active::before {
+    content: "";
+    position: absolute;
+    left: -1rem;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--crimson);
+}
+.nav__item--active svg {
+    color: var(--crimson);
+}
+
+.sidebar__footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: border-color 0.15s, background 0.15s;
+}
+.user-card:hover,
+.user-card--active {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+}
+.user-card__avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: var(--bone);
+    padding: 3px;
+    flex-shrink: 0;
+}
+.user-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+.user-card__name {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- Contenido ---------- */
+.main {
+    margin-left: var(--sidebar-w);
+    min-height: 100vh;
+}
+.page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.5rem 2.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: fade-up 0.35s var(--ease);
+}
+.page--narrow {
+    max-width: 760px;
+}
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+}
+
+.page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.page-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin-top: 0.3rem;
+}
+.page-subtitle {
+    margin-top: 0.3rem;
+    color: var(--text-muted);
+}
+.page-header__actions {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* ---------- Barra superior móvil ---------- */
+.topbar {
+    display: none;
+}
+.sidebar-scrim {
+    display: none;
+}
+
+@media (max-width: 960px) {
+    .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.6rem 1rem;
+        background: rgba(12, 10, 11, 0.85);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+    }
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s var(--ease);
+        box-shadow: var(--shadow-lg);
+    }
+    .sidebar--open {
+        transform: none;
+    }
+    .sidebar__close {
+        display: inline-grid;
+    }
+    .sidebar-scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 45;
+        background: rgba(0, 0, 0, 0.55);
+    }
+    .main {
+        margin-left: 0;
+    }
+    .page {
+        padding: 1.5rem 1rem 3rem;
+    }
+}
+
+.show-sm {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .hide-sm {
+        display: none;
+    }
+    .show-sm {
+        display: block;
+    }
+    .page-header__actions,
+    .page-header__actions .btn {
+        width: 100%;
+    }
+    .search {
+        max-width: none;
+        flex-basis: 100%;
+    }
+}
